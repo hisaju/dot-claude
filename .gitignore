@@ -1,0 +1,28 @@
+# 許可リスト方式: デフォルトで全て無視し、公開可能なものだけを明示的に追跡する。
+# これにより history.jsonl / projects / sessions / telemetry などの
+# 機密・実行時データが誤ってコミットされることを防ぐ。
+
+# まず全て無視
+/*
+
+# 公開する設定・ドキュメント
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/RTK.md
+!/ripple-checklist.md
+!/.claude.json
+!/settings.json
+
+# 公開するエージェント / コマンド / スキル / フック / 運用ドキュメント
+!/agents/
+!/commands/
+!/skills/
+!/hooks/
+!/automation/
+
+# ローカル固有の上書き設定は共有しない
+settings.local.json
+
+# OS / エディタの生成物
+.DS_Store
